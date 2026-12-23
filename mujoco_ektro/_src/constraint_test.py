@@ -1,8 +1,4 @@
 # Copyright 2025 The Newton Developers
-# Copyright 2026 The MuJoCo Ektro Contributors
-# Copyright 2026 Moore Threads
-#
-# Modified by Moore Threads for MuJoCo Ektro.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -16,6 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # ==============================================================================
+
+# Modifications Copyright (c) 2026 Moore Threads Technology Co., Ltd ("Moore Threads").
+# Modifications are licensed under the Apache License, Version 2.0.
 
 from __future__ import annotations
 """Tests for constraint functions."""
