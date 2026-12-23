@@ -1,0 +1,16 @@
+MuJoCo Ektro
+Copyright 2026 The MuJoCo Ektro Contributors
+
+This product is a derivative port of MuJoCo Warp
+(https://github.com/google-deepmind/mujoco_warp),
+Copyright 2025-2026 The Newton Developers,
+licensed under the Apache License, Version 2.0.
+
+Ported and adapted from upstream commit
+a3f6bde0708c1d1c4e54cb723ff20e9e9ac329c0 (tag v3.10.0)
+to run natively on the Ektro compute runtime without depending on NVIDIA Warp.
+
+Third-party benchmark and test assets included under `benchmarks/` and
+`mujoco_ektro/test_data/` retain their respective original licenses and
+attribution notices (see individual `LICENSE` / `README.md` files within those
+subdirectories).

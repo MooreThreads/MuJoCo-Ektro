@@ -1,0 +1,16 @@
+.venv/
+.venv*/
+.vscode/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+build/
+*.whl
+*.mudmp
+MUJOCO_LOG.TXT
+archive
+benchmarks_mt/
+tools/
+benchmarks/franka_threading/

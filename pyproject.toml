@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mujoco-ektro"
+version = "3.10.0"
+description = "MuJoCo Warp 3.10.0 physics simulation and rendering ported to Ektro."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE.txt", "THIRD_PARTY_NOTICE.md", "NOTICE"]
+requires-python = ">=3.10"
+keywords = [
+    "mujoco",
+    "physics",
+    "simulation",
+    "robotics",
+    "gpu",
+    "ektro",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "ektro-lang==1.0.0",
+    "numpy>=1.21.6",
+    "mujoco~=3.10.0",
+    "absl-py",
+    "etils[epath]",
+]
+
+[project.optional-dependencies]
+record = [
+    "pillow",
+]
+# mjviser 0.0.17 pulls in mujoco-core 4.x, which overwrites MuJoCo 3.10 files.
+viewer = [
+    "mjviser>=0.0.14,<0.0.17",
+]
+dev = [
+    "pytest",
+    "pillow",
+    "mjviser>=0.0.14,<0.0.17",
+]
+
+[project.scripts]
+mujoco-ektro-testspeed = "mujoco_ektro.testspeed:main"
+mujoco-ektro-viewer = "mujoco_ektro.viewer:main"
+mujoco-ektro-record = "mujoco_ektro.record:main"
+
+[project.urls]
+Repository = "https://github.com/MooreThreads/MuJoCo-Ektro"
+Issues = "https://github.com/MooreThreads/MuJoCo-Ektro/issues"
+
+[[tool.uv.index]]
+name = "mthreads"
+url = "https://dl.mthreads.com/repo/api/pypi/pypi/simple"
+explicit = true
+
+[tool.uv.sources]
+ektro-lang = { index = "mthreads" }
+
+[tool.setuptools.packages.find]
+include = [
+    "mujoco_ektro",
+    "mujoco_ektro._src",
+    "mujoco_ektro.test_data*",
+]
+
+[tool.setuptools.package-data]
+"mujoco_ektro.test_data" = ["**/*.xml", "**/*.obj", "**/*.stl", "**/*.png", "**/*.md"]
